@@ -36,4 +36,10 @@ Run `npm test` from `warehouse-ui` after both servers are running and the three 
 
 ## Current limitations
 
-Public UI and API repositories are available at the links above. Hosted deployments have not been configured. The API uses SQLite locally and supports PostgreSQL via `DATABASE_URL` for a hosted persistent database. Synthetic historical occupancy is fixed seed data and does not recalculate when current pallets change. Re-seeding restores the standard synthetic history and fills missing sample stock without replacing occupied bays.
+Public UI and API repositories are available at the links above. Hosted deployments have not been configured. The API uses SQLite locally and supports PostgreSQL via `DATABASE_URL` for hosting. Synthetic historical occupancy is fixed seed data and does not recalculate when current pallets change. Re-seeding restores the standard synthetic history and fills missing sample stock without replacing occupied bays.
+
+## Free hosted demo deployment
+
+The assessment's hosted-demo requirement is not completed yet. The deployment target is Render Free: create the API service and a PostgreSQL database using the [API deployment instructions](https://github.com/Ashtta/warehouse-api#free-render-deployment), then create this repository as a **Static Site** with build command `npm ci && npm run build` and publish directory `dist`. Set the UI build environment variable `API_BASE_URL` to `https://<api-service>.onrender.com`. After Render assigns the UI URL, set the API's `CORS_ALLOWED_ORIGINS` to that exact HTTPS origin and redeploy the API.
+
+Configure the hosted demo passwords only in Render's environment-variable settings. Render Free web services can sleep while idle; Render Free Postgres expires 30 days after creation. The service may cold-start, and the database expiration must be disclosed in the submission form. Creating the services requires connecting the GitHub repositories to a Render account.
